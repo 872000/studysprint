@@ -1,4 +1,5 @@
 import io
+import time
 from contextlib import redirect_stdout
 
 import pytest
@@ -27,3 +28,24 @@ def test_pomodoro_completes_and_logs(tmp_path):
 def test_pomodoro_rejects_bad_minutes():
     with pytest.raises(ValueError):
         pomodoro.run(0)
+
+
+def test_pomodoro_stops_early_on_keyboard_interrupt(tmp_path, monkeypatch):
+    """Ctrl+C mid-session stops the countdown and still logs the session."""
+    sched = Scheduler(str(tmp_path / "cards.db"))
+
+    def _interrupt(*args, **kwargs):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(time, "sleep", _interrupt)
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        completed = pomodoro.run(25, scheduler=sched)
+    sched.close()
+    assert 0 <= completed < 25 * 60
+    assert "Stopped early" in buf.getvalue()
+    fresh = Scheduler(str(tmp_path / "cards.db"))
+    sessions = fresh.stats()["sessions"]
+    fresh.close()
+    assert len(sessions) == 1
+    assert sessions[0]["kind"] == "pomodoro"

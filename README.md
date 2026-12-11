@@ -1,7 +1,7 @@
 # StudySprint ⚡📝
 
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
-![Tests](https://img.shields.io/badge/tests-28%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-29%20passing-brightgreen)
 ![Offline](https://img.shields.io/badge/offline-no%20APIs-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -100,7 +100,7 @@ studysprint/
 │   ├── pomodoro.py       # focus timer with console countdown
 │   └── charts.py         # matplotlib progress charts
 ├── samples/              # bundled notes: biology.md, history.md
-├── tests/                # 27 real tests (pytest)
+├── tests/                # 29 real tests (pytest)
 ├── assets/               # hero banner, quiz screenshot, progress charts
 ├── requirements.txt      # matplotlib, numpy
 ├── LICENSE               # MIT
